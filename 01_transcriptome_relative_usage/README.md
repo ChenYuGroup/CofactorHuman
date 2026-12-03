@@ -11,7 +11,27 @@
 - `relative_to_A549_same_metal` = 该细胞系的分数 / A549 同一种金属的分数，因此每种金属的 A549 参考值都是 1。此比值用于同一种金属在三个细胞系间比较。
 - `weighted_TPM_score` 是系数加权的表达指标，不是实测金属含量、绝对摄取量或代谢通量。这里使用全细胞基因表达，不限定线粒体基因。
 
-本子项目的 12 条结果于 2026-11-26 从现有本地表达快照计算，仅上传小型结果和系数表。完整表达矩阵与分析代码未纳入本次提交。
+本子项目的 12 条结果于 2026-11-26 从现有本地表达快照计算。2026-12-03 补充了精简 Python 代码和三个样本的系数匹配基因表达示例；完整 CCLE 表达矩阵未纳入仓库。
+
+## 运行金属得分代码
+
+在仓库根目录执行以下命令，需要 Python 3.9 或以上，不需要安装额外 Python 包：
+
+```sh
+python 01_transcriptome_relative_usage/code/metal_score.py
+```
+
+默认使用 `examples/expression_tpm.csv` 与现有基因系数表，计算三个 CCLE 样本的四种金属得分，以 A549 / ACH-000681 同一种金属的分数为参考，结果保存到 `generated/metal_scores.csv`。示例只保留与系数表匹配的 4,077 个规范基因；不包含完整转录组。它从原 CCLE 快照还原线性 TPM，并按已有基因映射去重，可以核对本目录已公布的 12 条分数及相对值。
+
+换成自己的数据：
+
+```sh
+python 01_transcriptome_relative_usage/code/metal_score.py --expression my_expression.csv --reference control_1 --metals Fe Cu Zn Mg --scale tpm --out generated/my_scores.csv
+```
+
+表达 CSV 的第一列标题必须是 `gene_symbol`，其余列标题为样本 ID，每行是一个基因。系数表使用同一套规范基因名，需含 `gene_symbol` 和所选金属列。`--coefficients` 可指定自己的系数表。代码不自动做 Ensembl / UniProt 到基因名的映射，须预先统一标识。
+
+`--scale log2-tpm1` 用于 log2(TPM+1) 输入；其他变换或 counts/FPKM 不能标为 TPM。表达或系数中的重复基因按每列最大值合并，缺失、负数和无穷值报错。缺少参考样本、无基因匹配或参考金属得分为零时也报错，不输出伪造的相对值。结果的 `relative_to_reference_same_metal` 与历史表的 `relative_to_A549_same_metal` 在默认参考下含义一致。
 
 ## 来源
 

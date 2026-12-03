@@ -1,0 +1,23 @@
+{
+  "sigma": 0.1,
+  "Ptot": 0.505717472,
+  "f": 0.412,
+  "gR_exp": 0.020663429,
+  "org_name": "homo sapiens",
+  "complex": {
+    "taxonomicID": 9606
+  },
+  "kegg": {
+    "ID": "hsa",
+    "geneID": "Ensembl"
+  },
+  "uniprot": {
+    "type": "proteome",
+    "ID": "UP000005640",
+    "geneIDfield": "gene_primary",
+    "reviewed": true
+  },
+  "c_source": "MAR09034",
+  "bioRxn": "MAR13082",
+  "enzyme_comp": "Cytosol"
+}

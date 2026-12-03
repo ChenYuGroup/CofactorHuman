@@ -1,0 +1,7 @@
+/generated/
+/local_inputs/
+**/config.local.json
+**/__pycache__/
+*.pyc
+*.asv
+matlab_crash_dump*

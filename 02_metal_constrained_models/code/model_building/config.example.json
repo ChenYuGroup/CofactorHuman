@@ -1,0 +1,11 @@
+{
+  "cobraRoot": "CHANGE_ME/cobratoolbox",
+  "ravenRoot": "CHANGE_ME/RAVEN",
+  "geckoRoot": "CHANGE_ME/GECKO-3.2.1",
+  "humanGemRoot": "CHANGE_ME/Human-GEM",
+  "gurobiMatlab": "CHANGE_ME/gurobi/matlab",
+  "workers": 1,
+  "sampleIndices": 1,
+  "threshold": 1,
+  "initSeries": "1+0"
+}

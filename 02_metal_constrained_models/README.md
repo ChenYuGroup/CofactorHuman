@@ -20,4 +20,8 @@
 
 三个样本来自 [GSE240542](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240542)，分别由单样本 TPM 构建 ftINIT，再构建酶约束模型。文件校验值见 `source_checksums.csv`。
 
+## 使用代码
+
+2026-12-03 补充了 [模型构建和金属约束的精简用法](code/README.md)。可直接用 `code/run_metal_constraints.m` 运行一个已上传 ecModel 的 WT 与四种独立金属限制；`code/model_building/` 提供单样本 TPM 到 ftINIT / ecModel 的入口、安装路径模板和一个真实 A549 TPM 示例。
+
 模型结果表示给定模型、注释、培养和优化设定下的计算输出。这里与转录组子项目使用相同细胞系的不同表达样本，不能直接视为样本内对照。
